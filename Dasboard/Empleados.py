@@ -1,5 +1,6 @@
 from PyQt6 import QtWidgets
 from database import GestorBaseDatos
+from Dasboard.estilo import solo_numeros
 from datetime import datetime
 
 class GestionEmpleados:
@@ -11,6 +12,9 @@ class GestionEmpleados:
         self.ui.tableEmpleados.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
         self.ui.tableEmpleados.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
         
+        solo_numeros(self.ui.txtDniEmp, 8)
+        solo_numeros(self.ui.txtTelefonoEmp, 9)
+
         # 1. Configurar ComboBox
         self.configurar_comboboxes()
         

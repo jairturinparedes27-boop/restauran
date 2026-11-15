@@ -3,6 +3,7 @@ from PyQt6.QtCore import QMarginsF
 from PyQt6.QtPrintSupport import QPrinter
 from PyQt6.QtGui import QPageLayout, QPageSize
 from database import GestorBaseDatos
+from Dasboard.estilo import solo_numeros
 from ui_caja import Ui_MainWindow as UiCajaWindow
 from datetime import datetime
 from html import escape
@@ -31,6 +32,7 @@ class VentanaCaja(QtWidgets.QMainWindow):
         # Caja.ui los marca de solo lectura, pero para emitir una factura hay que poder escribirlos
         self.ui.txtDNI.setReadOnly(False)
         self.ui.txtRazon.setReadOnly(False)
+        solo_numeros(self.ui.txtDNI, 11)  # DNI (8) o RUC (11)
 
         # 1. Método de pago
         self.ui.cmbMetodo.clear()

@@ -14,3 +14,8 @@ reportes/
 
 # Pruebas
 .pytest_cache/
+
+# Ejecutable generado con PyInstaller
+dist/
+build/
+*.spec

@@ -1,5 +1,6 @@
 from PyQt6 import QtWidgets
 from database import GestorBaseDatos
+from Dasboard.estilo import solo_numeros
 
 class GestionClientes:
     def __init__(self, ui_dashboard):
@@ -14,6 +15,9 @@ class GestionClientes:
             self.tabla.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
             self.tabla.cellClicked.connect(self.seleccionar_cliente)
         
+        solo_numeros(self.ui.txtDocumentoCli, 11)  # DNI (8) o RUC (11)
+        solo_numeros(self.ui.txtTelefonoCli, 9)
+
         # Conexiones de los botones usando tus nombres exactos
         if hasattr(self.ui, "btnGuardarCli"): 
             self.ui.btnGuardarCli.clicked.connect(self.guardar_cliente)

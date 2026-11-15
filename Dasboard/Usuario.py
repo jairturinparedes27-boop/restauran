@@ -1,5 +1,6 @@
 from PyQt6 import QtWidgets
 from database import GestorBaseDatos, ROLES_CON_ACCESO, hashear_contrasena
+from Dasboard.estilo import solo_numeros
 
 ESTADOS = ["Activo", "Inactivo"]
 
@@ -16,6 +17,7 @@ class GestionUsuarios:
         self.ui.txtNombreU.setReadOnly(True)
         self.ui.txtApellidoU.setReadOnly(True)
         self.ui.txtCargoU.setReadOnly(True)
+        solo_numeros(self.ui.txtDniU, 8)
 
         # Bloquear la edición directa en la tabla (solo selección)
         self.ui.tableUsuario.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)

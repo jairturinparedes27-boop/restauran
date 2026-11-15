@@ -1,5 +1,6 @@
 from PyQt6 import QtWidgets
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QRegularExpression
+from PyQt6.QtGui import QRegularExpressionValidator
 
 Modo = QtWidgets.QHeaderView.ResizeMode
 
@@ -36,3 +37,10 @@ def ajustar_tabla(tabla, columnas_flexibles=None):
             cabecera.setSectionResizeMode(columna, Modo.Stretch)
         else:
             cabecera.setSectionResizeMode(columna, Modo.ResizeToContents)
+
+
+def solo_numeros(campo, max_digitos):
+    """Hace que un QLineEdit solo acepte dígitos, hasta max_digitos (DNI 8, RUC 11, celular 9)."""
+    patron = QRegularExpression(rf"\d{{0,{max_digitos}}}")
+    campo.setValidator(QRegularExpressionValidator(patron, campo))
+    campo.setMaxLength(max_digitos)

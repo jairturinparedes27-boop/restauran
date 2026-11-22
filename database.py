@@ -51,6 +51,7 @@ class GestorBaseDatos:
         self.insertar_carta_inicial()
         self.insertar_empleados_iniciales()
         self.insertar_insumos_iniciales()
+        self.insertar_ventas_historicas()  
         self.migrar_contrasenas()
         GestorBaseDatos._inicializadas.add(clave)
 
@@ -414,5 +415,96 @@ class GestorBaseDatos:
                     (dni, nombres, apellidos, telefono, cargo, fecha, estado)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
                 """, empleado)
+
+            conexion.commit()
+
+    def insertar_ventas_historicas(self):
+        """Genera 10 ventas diarias desde el 15/07/2026 hasta el 22/11/2026 con su detalle."""
+        import random
+        from datetime import date, timedelta
+
+        with self.conectar() as conexion:
+            cursor = conexion.cursor()
+            if not self.tabla_vacia(cursor, "ventas"):
+                return
+
+            cursor.execute("SELECT codigo, nombre, precio_venta FROM productos")
+            carta = cursor.fetchall()
+
+            cursor.execute("SELECT documento, nombre FROM clientes")
+            clientes = cursor.fetchall()
+
+            cajeros = ["jmonteza", "gyagami", "lvasquez", "cajero"]
+            metodos_pago = ["Efectivo", "Yape", "Plin", "Tarjeta"]
+            mesas = [f"Mesa {i}" for i in range(1, 11)]
+
+            rng = random.Random(2026)  # Semilla fija para datos consistentes
+            fecha_actual = date(2026, 7, 15)
+            fecha_fin = date(2026, 11, 22)
+
+            num_boleta = 1
+            num_factura = 1
+
+            while fecha_actual <= fecha_fin:
+                # 10 horas ordenadas entre las 12:30 y las 22:45
+                minutos_dia = sorted(rng.sample(range(12 * 60 + 30, 22 * 60 + 45), 10))
+
+                for mins in minutos_dia:
+                    hora_str = f"{mins // 60:02d}:{mins % 60:02d}:00"
+                    fecha_hora = f"{fecha_actual.isoformat()} {hora_str}"
+
+                    doc_cli, nom_cli = rng.choice(clientes)
+                    if len(doc_cli) == 11:
+                        tipo_comp, serie, numero = "Factura", "F001", num_factura
+                        num_factura += 1
+                    else:
+                        tipo_comp, serie, numero = "Boleta", "B001", num_boleta
+                        num_boleta += 1
+
+                    # Seleccionar entre 1 y 4 productos distintos por venta
+                    items_elegidos = rng.sample(carta, rng.randint(1, 4))
+                    detalles_venta = []
+                    total_venta = 0.0
+
+                    for codigo, nombre, precio in items_elegidos:
+                        cantidad = rng.randint(1, 3)
+                        subtotal = round(precio * cantidad, 2)
+                        total_venta += subtotal
+                        detalles_venta.append((codigo, nombre, cantidad, precio, subtotal))
+
+                    total_venta = round(total_venta, 2)
+                    metodo = rng.choice(metodos_pago)
+
+                    if metodo == "Efectivo":
+                        # Redondeo al billete siguiente (10, 20, 50 o 100)
+                        billete = next((b for b in (10, 20, 50, 100, 150, 200) if b >= total_venta), total_venta)
+                        monto_recibido = float(billete)
+                        vuelto = round(monto_recibido - total_venta, 2)
+                    else:
+                        monto_recibido = total_venta
+                        vuelto = 0.0
+
+                    cursor.execute("""
+                        INSERT INTO ventas (
+                            fecha, mesa, tipo_comprobante, serie, numero,
+                            cliente_documento, cliente_nombre, metodo_pago,
+                            total, monto_recibido, vuelto, usuario
+                        )
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """, (
+                        fecha_hora, rng.choice(mesas), tipo_comp, serie, numero,
+                        doc_cli, nom_cli, metodo, total_venta, monto_recibido,
+                        vuelto, rng.choice(cajeros)
+                    ))
+
+                    id_venta = cursor.lastrowid
+                    cursor.executemany("""
+                        INSERT INTO detalle_ventas (
+                            id_venta, codigo, producto, cantidad, precio_unitario, subtotal
+                        )
+                        VALUES (?, ?, ?, ?, ?, ?)
+                    """, [(id_venta, c, p, cant, pu, sub) for c, p, cant, pu, sub in detalles_venta])
+
+                fecha_actual += timedelta(days=1)
 
             conexion.commit()

@@ -1,6 +1,7 @@
 import math
 from PyQt6 import QtWidgets
 from database import GestorBaseDatos
+from algoritmos import ordenar_por_insercion
 
 class GestionProductos:
     def __init__(self, ui_dashboard):
@@ -107,6 +108,9 @@ class GestionProductos:
                     LEFT JOIN categorias c ON p.id_categoria = c.id
                 """)
                 registros = cursor.fetchall()
+
+            # Orden alfabético por nombre con nuestro algoritmo de inserción (algoritmos.py)
+            registros = ordenar_por_insercion(registros, clave=lambda r: (r[2] or "").lower())
 
             if self.tabla:
                 self.tabla.setColumnCount(6)

@@ -1,6 +1,7 @@
 from PyQt6 import QtWidgets
 from database import GestorBaseDatos
 from Dasboard.estilo import solo_numeros
+from validaciones import dni_valido, telefono_valido
 from datetime import datetime
 
 class GestionEmpleados:
@@ -98,6 +99,14 @@ class GestionEmpleados:
             QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Cargo inválido", "Por favor selecciona un cargo válido.")
             return
 
+        if not dni_valido(dni):
+            QtWidgets.QMessageBox.warning(self.ui.centralwidget, "DNI inválido", "El DNI debe tener exactamente 8 dígitos.")
+            return
+
+        if not telefono_valido(telefono):
+            QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Teléfono inválido", "El teléfono debe tener 9 dígitos y empezar con 9 (o dejarse vacío).")
+            return
+
         if estado == "Seleccionar estado...":
             QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Estado inválido", "Por favor selecciona si sigue trabajando (Activo/Inactivo).")
             return
@@ -177,6 +186,14 @@ class GestionEmpleados:
 
         if not dni or not nombres or not apellidos:
             QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Campos vacíos", "DNI, Nombres y Apellidos son obligatorios.")
+            return
+
+        if not dni_valido(dni):
+            QtWidgets.QMessageBox.warning(self.ui.centralwidget, "DNI inválido", "El DNI debe tener exactamente 8 dígitos.")
+            return
+
+        if not telefono_valido(telefono):
+            QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Teléfono inválido", "El teléfono debe tener 9 dígitos y empezar con 9 (o dejarse vacío).")
             return
 
         if cargo == "Seleccionar cargo...":

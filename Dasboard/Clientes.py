@@ -1,6 +1,7 @@
 from PyQt6 import QtWidgets
 from database import GestorBaseDatos
 from Dasboard.estilo import solo_numeros
+from validaciones import documento_valido, telefono_valido
 
 class GestionClientes:
     def __init__(self, ui_dashboard):
@@ -74,6 +75,14 @@ class GestionClientes:
             QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Campos incompletos", "El número de Documento y el Nombre/Razón Social son obligatorios.")
             return
 
+        if not documento_valido(documento):
+            QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Documento inválido", "El documento debe ser un DNI de 8 dígitos o un RUC de 11 dígitos (empieza con 10 o 20).")
+            return
+
+        if not telefono_valido(telefono):
+            QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Teléfono inválido", "El teléfono debe tener 9 dígitos y empezar con 9 (o dejarse vacío).")
+            return
+
         try:
             with self.db.conectar() as conexion:
                 cursor = conexion.cursor()
@@ -124,6 +133,14 @@ class GestionClientes:
 
         if not db_id or not documento or not nombre:
             QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Aviso", "Seleccione un cliente de la tabla para modificar.")
+            return
+
+        if not documento_valido(documento):
+            QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Documento inválido", "El documento debe ser un DNI de 8 dígitos o un RUC de 11 dígitos (empieza con 10 o 20).")
+            return
+
+        if not telefono_valido(telefono):
+            QtWidgets.QMessageBox.warning(self.ui.centralwidget, "Teléfono inválido", "El teléfono debe tener 9 dígitos y empezar con 9 (o dejarse vacío).")
             return
 
         try:

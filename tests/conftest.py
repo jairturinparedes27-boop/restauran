@@ -18,6 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from PyQt6 import QtWidgets  # noqa: E402
 
+from database import GestorBaseDatos  # noqa: E402
+
 
 class BD:
     """Acceso directo a la restaurante.db de la prueba, para preparar y comprobar datos."""
@@ -67,6 +69,9 @@ def bd(tmp_path, monkeypatch, qapp):
     monkeypatch.chdir(tmp_path)
     # Los PDF se generan, pero no se abren en pantalla
     monkeypatch.setattr(os, "startfile", lambda *args, **kwargs: None, raising=False)
+    # Estas pruebas parten de una base sin ventas y no dependen de la fecha en que se ejecutan:
+    # el historial de demostración se omite aquí y se prueba aparte (test_historial_demo.py)
+    monkeypatch.setattr(GestorBaseDatos, "insertar_ventas_historicas", lambda self: None)
     return BD(tmp_path / "restaurante.db")
 
 

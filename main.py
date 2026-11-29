@@ -14,7 +14,7 @@ from Dasboard.Pedidos import GestionPedidos
 from Dasboard.Inicio import GestionInicio
 from Dasboard.insumos import GestionInsumos
 from Dasboard.Reportes import GestionReportes
-from Dasboard.estilo import ajustar_tabla
+from Dasboard.estilo import ajustar_tabla, aplicar_tema_claro
 
 # Botones del menú lateral
 MODULOS = ["btnInicio", "btnUsuario", "btnEmpleados", "btnClientes",
@@ -150,6 +150,7 @@ class VentanaDashboard(QtWidgets.QMainWindow):
 
 if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)
+    aplicar_tema_claro(app)  # mismo aspecto con el tema claro u oscuro de Windows
 
     # Iniciamos mostrando la ventana de Login
     login = VentanaLogin()

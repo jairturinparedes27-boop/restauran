@@ -267,6 +267,7 @@ class Ui_MainWindow(object):
         self.StackedWidget = QtWidgets.QStackedWidget(parent=self.frame)
         self.StackedWidget.setGeometry(QtCore.QRect(150, 0, 801, 541))
         self.StackedWidget.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -305,6 +306,11 @@ class Ui_MainWindow(object):
 "    font-size: 11pt;\n"
 "}\n"
 "\n"
+"QGroupBox QLabel {\n"
+"    color: #1F618D;\n"
+"    background-color: transparent;\n"
+"}\n"
+"\n"
 "QGroupBox::title {\n"
 "    color: #1F618D;\n"
 "    background-color: transparent;\n"
@@ -337,6 +343,11 @@ class Ui_MainWindow(object):
 "    color: #1F618D;\n"
 "    font-weight: bold;\n"
 "    font-size: 11pt;\n"
+"}\n"
+"\n"
+"QGroupBox QLabel {\n"
+"    color: #1F618D;\n"
+"    background-color: transparent;\n"
 "}\n"
 "\n"
 "QGroupBox::title {\n"
@@ -373,6 +384,11 @@ class Ui_MainWindow(object):
 "    font-size: 11pt;\n"
 "}\n"
 "\n"
+"QGroupBox QLabel {\n"
+"    color: #1F618D;\n"
+"    background-color: transparent;\n"
+"}\n"
+"\n"
 "QGroupBox::title {\n"
 "    color: #1F618D;\n"
 "    background-color: transparent;\n"
@@ -407,6 +423,11 @@ class Ui_MainWindow(object):
 "    font-size: 11pt;\n"
 "}\n"
 "\n"
+"QGroupBox QLabel {\n"
+"    color: #1F618D;\n"
+"    background-color: transparent;\n"
+"}\n"
+"\n"
 "QGroupBox::title {\n"
 "    color: #1F618D;\n"
 "    background-color: transparent;\n"
@@ -432,13 +453,15 @@ class Ui_MainWindow(object):
         font = QtGui.QFont()
         font.setPointSize(11)
         self.tabWidget.setFont(font)
-        self.tabWidget.setStyleSheet("background-color: #ced4da;")
+        self.tabWidget.setStyleSheet("background-color: #ced4da;\n"
+"color: #2c3e50;")
         self.tabWidget.setObjectName("tabWidget")
         self.tabUltimosPedidos = QtWidgets.QWidget()
         self.tabUltimosPedidos.setObjectName("tabUltimosPedidos")
         self.tablePedidosInicio = QtWidgets.QTableWidget(parent=self.tabUltimosPedidos)
         self.tablePedidosInicio.setGeometry(QtCore.QRect(0, 0, 701, 261))
         self.tablePedidosInicio.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -481,6 +504,7 @@ class Ui_MainWindow(object):
         self.tableStockInicio = QtWidgets.QTableWidget(parent=self.tabStockCritico)
         self.tableStockInicio.setGeometry(QtCore.QRect(0, 0, 701, 251))
         self.tableStockInicio.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -872,6 +896,7 @@ class Ui_MainWindow(object):
         self.tableUsuario = QtWidgets.QTableWidget(parent=self.pageUsuario)
         self.tableUsuario.setGeometry(QtCore.QRect(40, 290, 711, 221))
         self.tableUsuario.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -1049,6 +1074,7 @@ class Ui_MainWindow(object):
         self.tableEmpleados = QtWidgets.QTableWidget(parent=self.pageEmpleados)
         self.tableEmpleados.setGeometry(QtCore.QRect(40, 310, 711, 192))
         self.tableEmpleados.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -1257,6 +1283,7 @@ class Ui_MainWindow(object):
         self.tableClientes = QtWidgets.QTableWidget(parent=self.pageClientes)
         self.tableClientes.setGeometry(QtCore.QRect(40, 250, 711, 261))
         self.tableClientes.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -1456,6 +1483,7 @@ class Ui_MainWindow(object):
         self.tableProductos = QtWidgets.QTableWidget(parent=self.pageProductos)
         self.tableProductos.setGeometry(QtCore.QRect(40, 280, 711, 241))
         self.tableProductos.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -1735,6 +1763,7 @@ class Ui_MainWindow(object):
         self.tableInsumos = QtWidgets.QTableWidget(parent=self.pageInsumos)
         self.tableInsumos.setGeometry(QtCore.QRect(40, 315, 711, 187))
         self.tableInsumos.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -1922,6 +1951,7 @@ class Ui_MainWindow(object):
         self.tablePedidos = QtWidgets.QTableWidget(parent=self.pageResumen)
         self.tablePedidos.setGeometry(QtCore.QRect(20, 210, 671, 192))
         self.tablePedidos.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"
@@ -2199,7 +2229,8 @@ class Ui_MainWindow(object):
         font = QtGui.QFont()
         font.setPointSize(11)
         self.lblUsuario.setFont(font)
-        self.lblUsuario.setStyleSheet("background-color: #ced4da;")
+        self.lblUsuario.setStyleSheet("background-color: #ced4da;\n"
+"color: #2c3e50;")
         self.lblUsuario.setObjectName("lblUsuario")
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(parent=MainWindow)

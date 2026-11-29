@@ -106,6 +106,7 @@ class Ui_MainWindow(object):
         self.tableCategoria = QtWidgets.QTableWidget(parent=self.centralwidget)
         self.tableCategoria.setGeometry(QtCore.QRect(30, 110, 231, 201))
         self.tableCategoria.setStyleSheet("QTableWidget {\n"
+"    color: #2c3e50;\n"
 "    background-color: #ffffff;\n"
 "    alternate-background-color: #f9f9f9;\n"
 "    gridline-color: #e0e0e0;\n"

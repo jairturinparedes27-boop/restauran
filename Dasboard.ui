@@ -414,6 +414,7 @@ QPushButton:hover {
          </property>
          <property name="styleSheet">
           <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -474,6 +475,11 @@ QHeaderView::section {
     color: #1F618D;
     font-weight: bold;
     font-size: 11pt;
+}
+
+QGroupBox QLabel {
+    color: #1F618D;
+    background-color: transparent;
 }
 
 QGroupBox::title {
@@ -547,6 +553,11 @@ QGroupBox::title {
     font-size: 11pt;
 }
 
+QGroupBox QLabel {
+    color: #1F618D;
+    background-color: transparent;
+}
+
 QGroupBox::title {
     color: #1F618D;
     background-color: transparent;
@@ -616,6 +627,11 @@ QGroupBox::title {
     color: #1F618D;
     font-weight: bold;
     font-size: 11pt;
+}
+
+QGroupBox QLabel {
+    color: #1F618D;
+    background-color: transparent;
 }
 
 QGroupBox::title {
@@ -689,6 +705,11 @@ QGroupBox::title {
     font-size: 11pt;
 }
 
+QGroupBox QLabel {
+    color: #1F618D;
+    background-color: transparent;
+}
+
 QGroupBox::title {
     color: #1F618D;
     background-color: transparent;
@@ -751,7 +772,8 @@ QGroupBox::title {
             </font>
            </property>
            <property name="styleSheet">
-            <string notr="true">background-color: #ced4da;</string>
+            <string notr="true">background-color: #ced4da;
+color: #2c3e50;</string>
            </property>
            <property name="currentIndex">
             <number>1</number>
@@ -771,6 +793,7 @@ QGroupBox::title {
              </property>
              <property name="styleSheet">
               <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -853,6 +876,7 @@ QHeaderView::section {
              </property>
              <property name="styleSheet">
               <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -1573,6 +1597,7 @@ QPushButton:pressed {
            </property>
            <property name="styleSheet">
             <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -1913,6 +1938,7 @@ QPushButton:pressed {
            </property>
            <property name="styleSheet">
             <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -2351,6 +2377,7 @@ QPushButton:pressed {
            </property>
            <property name="styleSheet">
             <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -2746,6 +2773,7 @@ QPushButton:pressed {
            </property>
            <property name="styleSheet">
             <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -3348,6 +3376,7 @@ QPushButton:pressed {
            </property>
            <property name="styleSheet">
             <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -3765,6 +3794,7 @@ QPushButton:pressed {
            </property>
            <property name="styleSheet">
             <string notr="true">QTableWidget {
+    color: #2c3e50;
     background-color: #ffffff;
     alternate-background-color: #f9f9f9;
     gridline-color: #e0e0e0;
@@ -4311,7 +4341,8 @@ color: white;
       </font>
      </property>
      <property name="styleSheet">
-      <string notr="true">background-color: #ced4da;</string>
+      <string notr="true">background-color: #ced4da;
+color: #2c3e50;</string>
      </property>
      <property name="text">
       <string>  USUARIO: ADMINISTRADOR</string>
